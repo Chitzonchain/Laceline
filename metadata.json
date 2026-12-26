@@ -1,0 +1,8 @@
+{
+  "name": "HypeKicks",
+  "description": "Fully functional sneaker reselling platform featuring immersive live animations, real-time inventory tracking, and automated price drop alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

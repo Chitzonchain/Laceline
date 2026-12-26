@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #0B0B0D;
+  --color-charcoal: #131316;
+  --color-charcoal-raised: #1A1A1F;
+  --color-crimson: #E11D2E;
+  --color-crimson-hover: #C81625;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0B0B0D;
+    color: #F4F4F6;
+  }
+
+  body {
+    letter-spacing: 0.008em;
+    overflow-x: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes kenBurnsWide {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0) rotate(-0.4deg);
+  }
+  100% {
+    transform: scale(1.12) translate3d(0.8%, -0.3%, 0) rotate(0.3deg);
+  }
+}
+
+@keyframes kenBurnsMacro {
+  0% {
+    transform: scale(1.18) translate3d(-2.5%, 1.2%, 0) rotate(0.5deg);
+  }
+  100% {
+    transform: scale(1.26) translate3d(1.8%, -1.4%, 0) rotate(-0.4deg);
+  }
+}
+
+@keyframes kenBurnsDolly {
+  0% {
+    transform: scale(1.08) translate3d(2.2%, -0.5%, 0) rotate(-0.3deg);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-2.0%, 0.6%, 0) rotate(0.4deg);
+  }
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.14;
+  }
+  55% {
+    opacity: 0.08;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes priceFlashUp {
+  0% {
+    color: #22C55E;
+  }
+  100% {
+    color: inherit;
+  }
+}
+
+@keyframes priceFlashDown {
+  0% {
+    color: #E11D2E;
+  }
+  100% {
+    color: inherit;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-reel-wide {
+  animation: kenBurnsWide 7.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-reel-macro {
+  animation: kenBurnsMacro 7.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-reel-dolly {
+  animation: kenBurnsDolly 7.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-reel-paused {
+  animation-play-state: paused !important;
+}
+
+.animate-light-sweep {
+  animation: lightSweep 6.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-flash-up {
+  animation: priceFlashUp 1.1s ease-out;
+}
+
+.animate-flash-down {
+  animation: priceFlashDown 1.1s ease-out;
+}
+
+.animate-drawer-in {
+  animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: modalReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-reel-wide,
+  .animate-reel-macro,
+  .animate-reel-dolly,
+  .animate-light-sweep {
+    animation: none !important;
+    transform: none !important;
+  }
+}
